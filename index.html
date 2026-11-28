@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>POLELAB | Time-Domain Analysis Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="arm3d.bundle.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="dark" data-view="simulator">
+  <section id="landing" class="landing-page" aria-label="POLELAB introduction">
+    <header class="landing-nav">
+      <div class="landing-nav-left">
+        <span class="lab-badge"><i></i> LAB / 001</span>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <nav class="landing-links" aria-label="Landing page navigation">
+          <a href="#simulator" data-enter-simulator>Simulator</a>
+          <a href="#guide" data-enter-target="#guide">Theory</a>
+          <a href="#pole-map" data-enter-target="#pole-map">Poles</a>
+          <a href="#guide" data-enter-target="#guide">About</a>
+          <a href="#contact" data-enter-target="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="landing-nav-right">
+        <button class="search-button" type="button" aria-label="Search (coming soon)"><span>SEARCH</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.4"></circle><path d="m12.5 12.5 4 4"></path></svg></button>
+        <a class="landing-logo" href="#landing" aria-label="POLELAB home"><svg class="logo-hex" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 2.8h14L30 16l-7 13.2H9L2 16z"></path><path d="M12 10h8v12h-8z"></path></svg><span data-brand-name>POLELAB</span><sup>®</sup></a>
+      </div>
+    </header>
+
+    <main class="landing-hero" id="landing-top">
+      <div class="landing-headline" aria-label="LTI Time Domain Simulator">
+        <span class="headline-line line-one" data-headline-line="0">LTI TIME</span>
+        <span class="headline-line line-two" data-headline-line="1">DOMAIN</span>
+        <span class="headline-line line-three" data-headline-line="2">SIMULATOR</span>
+      </div>
+
+      <div class="robot-stage" id="robot-stage" role="img" aria-label="Photorealistic six-axis silver laboratory robot holding two blue-capped sample vials">
+        <canvas id="robot-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero-copy-right" id="landing-about">
+        <p>Every mechanism, movement, and interaction is designed to support the flow of scientific work.</p>
+        <a class="launch-simulator" href="#simulator" data-enter-simulator>Launch Simulator <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="arm-telemetry" aria-label="Live second-order arm response">
+        <div class="telemetry-head"><span>JOINT RESPONSE · 2ND ORDER</span><span class="live-indicator"><i></i> LIVE</span></div>
+        <div class="telemetry-readouts"><span>θ<sub>ref</sub> <b id="theta-reference">0.180 rad</b></span><span>θ(t) <b id="theta-live">0.000 rad</b></span><span>ζ <b>0.45</b></span><span>ω<sub>n</sub> <b>4.0 rad/s</b></span></div>
+        <svg class="telemetry-spark" viewBox="0 0 220 35" aria-label="Animated step response sparkline"><path class="spark-base" d="M0 27H220"/><path id="arm-sparkline" class="spark-trace" d="M0 27H220"/></svg>
+      </div>
+
+      <div class="landing-steps" role="group" aria-label="Workflow areas">
+        <button type="button" class="landing-step active" data-step="data">DATA &amp; TRACEABILITY<span class="step-dot"></span></button>
+        <button type="button" class="landing-step" data-step="prepare">PREPARE<span class="step-dot"></span></button>
+        <button type="button" class="landing-step" data-step="automate">AUTOMATE<span class="step-dot"></span></button>
+        <button type="button" class="landing-step" data-step="analyze">ANALYZE<span class="step-dot"></span></button>
+      </div>
+
+      <a class="landing-scroll" href="#simulator" data-enter-simulator><span>SCROLL DOWN</span><i aria-hidden="true"><b></b></i></a>
+      <div class="hero-watermark" aria-hidden="true" data-watermark>LTI SIMULATOR</div>
+    </main>
+  </section>
+
+  <div class="shell simulator-shell" id="simulator-app">
+    <header class="dashboard-header">
+      <div class="dashboard-title">
+        <a class="home-button" href="#landing" data-return-home aria-label="Return to POLELAB landing page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        </a>
+        <div><span class="dashboard-overline">POLELAB <i>·</i> CONTROL LAB</span><h1>Time-Domain Simulator</h1></div>
+      </div>
+      <nav class="order-nav" aria-label="System order">
+        <span class="order-nav-label">MODEL ORDER</span>
+        <div class="order-tabs" role="group" aria-label="Choose system order">
+          <button type="button" data-order="1" aria-pressed="false">1st order</button>
+          <button type="button" data-order="2" aria-pressed="true">2nd order</button>
+          <button type="button" data-order="3" aria-pressed="false">3rd order</button>
+        </div>
+      </nav>
+      <div class="dashboard-actions" aria-label="Dashboard actions">
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="visually-hidden">Light theme</span></button>
+        <a class="icon-button" href="#export-actions" aria-label="Go to export options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg></a>
+        <a class="icon-button" href="#guide" aria-label="Help and theory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.2 1.6c-1.2 1.1-1.9 1.4-1.9 3M12 17.2h.01"/></svg></a>
+        <a class="profile-mark" href="#landing" data-return-home aria-label="POLELAB home">P</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE TIME-DOMAIN LAB</div>
+          <h1 id="hero-title">See the response<br>behind the <span>poles.</span></h1>
+          <p class="intro-copy">Explore first-, second-, and third-order systems. Move pole locations, switch the test input, and see how each choice changes the response.</p>
+          <div class="hero-actions"><a class="hero-primary" href="#simulator">Explore the simulator <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#guide">See how it works <span aria-hidden="true">▷</span></a></div>
+          <div class="topic-tags"><span>01—03 ORDER</span><span>POLE LOCATIONS</span><span>TRANSIENT RESPONSE</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of poles on an s-plane connected to a time-response curve">
+          <div class="hero-art-grid" aria-hidden="true"></div>
+          <svg class="hero-art" viewBox="0 0 720 500" role="img" aria-labelledby="art-title art-desc">
+            <title id="art-title">Poles to response</title>
+            <desc id="art-desc">A technical illustration links a complex pole pair on the s-plane to an oscillating response that settles over time.</desc>
+            <defs>
+              <linearGradient id="art-fill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#dfeaff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+              <linearGradient id="curve-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3167e8" stop-opacity=".2"/><stop offset="1" stop-color="#3167e8" stop-opacity="0"/></linearGradient>
+              <filter id="art-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#315aa0" flood-opacity=".14"/></filter>
+            </defs>
+            <path class="art-orbit" d="M46 392 C115 392 126 324 188 324 S258 260 316 260 S391 158 450 158 S547 91 674 91"/>
+            <path class="art-orbit faint" d="M73 455 C175 455 172 385 248 385 S347 321 411 321 S492 264 665 264"/>
+            <circle class="art-node" cx="188" cy="324" r="4"/><circle class="art-node" cx="450" cy="158" r="4"/><circle class="art-node pink" cx="316" cy="260" r="4"/>
+            <g class="plane-card" filter="url(#art-shadow)" transform="rotate(-5 285 210)">
+              <rect x="79" y="75" width="337" height="252" rx="15" fill="url(#art-fill)" stroke="#d5e0f1"/>
+              <text x="102" y="105" class="art-eyebrow">POLE MAP <tspan fill="#94a5c0">/ S-PLANE</tspan></text>
+              <g class="plane-grid">
+                <path d="M116 127H389M116 164H389M116 201H389M116 238H389M116 275H389"/>
+                <path d="M151 125V294M190 125V294M229 125V294M268 125V294M307 125V294M346 125V294"/>
+              </g>
+              <path class="plane-axis" d="M116 211H389M268 125V294"/>
+              <text x="368" y="204" class="axis-label">Re</text><text x="276" y="140" class="axis-label">Im</text>
+              <path class="plane-link" d="M190 164L268 211L190 258"/>
+              <circle class="pole-mark" cx="190" cy="164" r="10"/><circle class="pole-mark" cx="190" cy="258" r="10"/>
+              <text x="123" y="153" class="pole-caption">−σ + jω</text><text x="123" y="282" class="pole-caption">−σ − jω</text>
+              <text x="295" y="281" class="axis-note">STABLE REGION</text>
+            </g>
+            <g class="response-card" filter="url(#art-shadow)" transform="rotate(4 505 342)">
+              <rect x="363" y="225" width="309" height="203" rx="15" fill="#fff" stroke="#d5e0f1"/>
+              <text x="386" y="255" class="art-eyebrow">TIME RESPONSE <tspan fill="#94a5c0">/ y(t)</tspan></text>
+              <g class="response-grid"><path d="M390 282H644M390 316H644M390 350H644M390 384H644"/><path d="M431 278V402M475 278V402M519 278V402M563 278V402M607 278V402"/></g>
+              <path class="response-axis" d="M390 384H644M390 278V402"/>
+              <path class="response-area" d="M392 382 C406 380 413 302 427 290 S448 355 462 353 S481 322 495 328 S513 351 527 350 S548 340 562 342 S584 349 597 347 S623 344 642 345 L642 384Z"/>
+              <path class="response-curve" d="M392 382 C406 380 413 302 427 290 S448 355 462 353 S481 322 495 328 S513 351 527 350 S548 340 562 342 S584 349 597 347 S623 344 642 345"/>
+              <circle class="curve-end" cx="642" cy="345" r="4"/>
+              <text x="391" y="416" class="axis-label">0</text><text x="626" y="416" class="axis-label">TIME</text>
+            </g>
+            <g class="floating-label" transform="translate(437 72)"><rect width="169" height="42" rx="8"/><circle cx="17" cy="21" r="4"/><text x="30" y="25">−σ  →  SETTLING SPEED</text></g>
+            <g class="floating-label small-label" transform="translate(72 372)"><rect width="160" height="38" rx="8"/><circle cx="16" cy="19" r="4"/><text x="29" y="23">jω  →  OSCILLATION</text></g>
+          </svg>
+          <div class="hero-visual-caption"><span><i></i> COMPLEX POLE PAIR</span><span>RESPONSE, t →</span></div>
+        </div>
+        <a class="scroll-cue" href="#simulator"><span>SCROLL TO EXPLORE</span><i aria-hidden="true">↓</i></a>
+      </section>
+
+      <section id="simulator" class="dashboard" aria-label="Simulator workspace">
+        <section class="dashboard-overview" aria-label="Response metrics and test input">
+          <aside class="input-card">
+            <div class="input-card-heading"><div><span class="micro-label">TEST INPUT</span><h2>Choose a signal</h2></div><span class="unit-note">UNIT AMPLITUDE</span></div>
+            <div class="input-grid" role="group" aria-label="Test input">
+              <button class="input-choice" type="button" data-input="impulse"><span>Impulse</span><small>δ(t)</small></button>
+              <button class="input-choice selected" type="button" data-input="step"><span>Step</span><small>u(t)</small></button>
+              <button class="input-choice" type="button" data-input="ramp"><span>Ramp</span><small>t · u(t)</small></button>
+              <button class="input-choice" type="button" data-input="parabolic"><span>Parabolic</span><small>½t² · u(t)</small></button>
+            </div>
+          </aside>
+          <aside class="overview-side-rail" aria-label="Response metrics and stability">
+            <div class="metric-row" id="metrics" aria-live="polite"></div>
+            <div class="input-card-footer">
+              <span id="stability-chip" class="status-chip stable">Stable</span>
+              <div class="damping-meter"><span>Damping ratio <b id="damping-value">0.35</b></span><div id="damping-gauge" role="progressbar" aria-label="Damping ratio" aria-valuemin="0" aria-valuemax="1.5" aria-valuenow="0.35"><i id="damping-fill"></i></div></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="control-row" aria-label="Model controls">
+          <div class="parameters-panel">
+            <div class="parameters-heading"><div><span class="micro-label">MODEL PARAMETERS</span><h2>Edit the system</h2></div><div id="third-mode-control"></div></div>
+            <div id="parameter-fields" class="parameter-fields"></div>
+            <div class="quick-presets"><span class="micro-label">QUICK PRESETS</span><div id="presets" class="preset-grid"></div></div>
+          </div>
+          <aside class="quick-settings" aria-label="Response options">
+            <div class="setting-time"><label for="duration">Time window</label><div class="duration-input"><input id="duration" type="number" min="0" step="any" value="0" inputmode="decimal"><span>s</span></div><small>0 uses the pole-based window</small></div>
+            <label class="check-row"><input id="compare-orders" type="checkbox"><span class="fake-check" aria-hidden="true"></span><span>Compare all 3 orders</span></label>
+            <label class="check-row"><input id="show-input" type="checkbox" checked><span class="fake-check" aria-hidden="true"></span><span>Show reference input</span></label>
+            <p id="validation-message" class="validation-message" role="alert" hidden></p>
+          </aside>
+        </section>
+
+        <section class="dashboard-bottom" aria-label="Presets and simulation details">
+          <aside class="scenario-panel">
+            <div class="scenario-heading"><div><span class="micro-label">STARTING POINTS</span><h2>Presets &amp; scenarios</h2></div><span class="scenario-count">06</span></div>
+            <div id="scenario-list" class="scenario-list" aria-label="Preset scenarios"></div>
+          </aside>
+
+          <section class="results-column detail-card" aria-label="Simulation results">
+            <div class="detail-heading">
+              <div class="equation-wrap"><span class="micro-label">TRANSFER FUNCTION · G(s)</span><div id="equation" class="equation" aria-live="polite"></div></div>
+              <span id="detail-status" class="status-chip stable">Stable</span>
+            </div>
+            <div id="stability-warning" class="stability-warning" hidden></div>
+            <div class="pole-summary"><div id="pole-values" class="pole-values" aria-live="polite"></div><div id="pole-details" class="pole-details" aria-live="polite"></div></div>
+            <div class="plots-grid">
+              <section class="panel chart-panel response-panel">
+                <div class="chart-heading response-heading">
+                  <div><span class="micro-label">TIME RESPONSE</span><h2>Output y(t)</h2></div>
+                  <div class="legend"><span><i class="legend-line output-line"></i> y(t)</span><span class="reference-legend"><i class="legend-line ref-line"></i> r(t)</span></div>
+                </div>
+                <div class="response-chart-wrap"><canvas id="response-chart" aria-label="Simulated output response over time"></canvas><div id="chart-tooltip" class="chart-tooltip" role="status" hidden></div></div>
+                <div class="chart-axis-caption"><span>TIME, t (s)</span><span id="window-caption"></span></div>
+              </section>
+              <section id="pole-map" class="panel chart-panel pole-panel">
+                <div class="chart-heading"><div><span class="micro-label">S-PLANE</span><h2>Pole locations</h2></div><span class="chart-unit">jω <i>vs</i> σ</span></div>
+                <div class="pole-chart-wrap"><canvas id="pole-chart" aria-label="Draggable system poles plotted on the complex s-plane" tabindex="0"></canvas></div>
+              </section>
+            </div>
+            <div class="insight-card" id="insight" aria-live="polite"></div>
+            <footer class="detail-footer">
+              <div class="footer-metrics">
+                <div><span>Final value</span><b id="final-value">1.000</b></div>
+                <div><span>Steady-state error</span><b id="error-value">0.000</b></div>
+                <div><span>Dominant pole τ</span><b id="dominant-tau">1.050 s</b></div>
+              </div>
+              <div class="detail-actions">
+                <div class="export-actions" id="export-actions" aria-label="Export simulation"><span>Export</span><button id="export-json" type="button">JSON</button><button id="export-csv" type="button">CSV</button><button id="export-png" type="button">PNG</button></div>
+                <button id="simulate" class="simulate-button" type="button"><span>Run simulation</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </footer>
+          </section>
+        </section>
+      </section>
+
+      <section id="guide" class="guide-section">
+        <div class="guide-title"><div class="section-kicker">READ THE PLOT</div><h2>Poles are the system’s fingerprints.</h2></div>
+        <div class="guide-grid">
+          <article><span class="guide-number">01</span><h3>Left of the axis</h3><p>Negative real parts decay. The farther left the dominant pole, the faster the response settles.</p></article>
+          <article><span class="guide-number">02</span><h3>Complex pair</h3><p>An imaginary part brings oscillation. The damping ratio sets how quickly those swings fade.</p></article>
+          <article><span class="guide-number">03</span><h3>On or right</h3><p>Poles on the axis do not decay; a right-half-plane pole makes the response grow.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer id="contact"><span>CONTROL<span class="brand-light">LAB</span> <span class="footer-year">· TIME-DOMAIN ANALYSIS</span></span><span>Explore. Simulate. Understand.</span></footer>
+  </div>
+</body>
+</html>
