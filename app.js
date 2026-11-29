@@ -2,7 +2,7 @@
 
 const LANDING_COPY = Object.freeze({
   brand: "POLELAB",
-  headline: Object.freeze(["LTI TIME", "DOMAIN", "SIMULATOR"]),
+  headline: Object.freeze(["INTERACTIVE TIME-DOMAIN", "ANALYSIS SIMULATOR"]),
   watermark: "LTI SIMULATOR",
   navigation: Object.freeze(["Simulator", "Theory", "Poles", "About", "Contact"])
 });
