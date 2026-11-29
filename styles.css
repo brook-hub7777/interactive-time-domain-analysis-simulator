@@ -393,24 +393,24 @@ body[data-view="simulator"] .fake-check { display: none; }
 body[data-view="simulator"] .check-row:has(input:focus-visible) { outline: 1px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
 body[data-view="simulator"] .validation-message { margin: 0; color: #ff9aa3; font-size: 10px; line-height: 1.4; }
 body[data-view="simulator"] .dashboard-bottom { display: grid; grid-template-columns: minmax(315px, .36fr) minmax(0,1fr); gap: 11px; align-items: stretch; min-width: 0; }
-body[data-view="simulator"] .scenario-panel { min-width: 0; padding: 15px 13px; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; color: #171a1f; background: #f2f3f1; }
+body[data-view="simulator"] .scenario-panel { min-width: 0; padding: 15px 13px; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; color: #e6ebe3; background: #17191e; }
 body[data-view="simulator"] .scenario-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 1px 3px 11px; }
-body[data-view="simulator"] .scenario-heading .micro-label { color: #747a81; }
-body[data-view="simulator"] .scenario-heading h2 { color: #1b1e22; font-size: 17px; }
-body[data-view="simulator"] .scenario-count { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #41464d; background: #e1e3e0; font: 600 10px "DM Sans",system-ui,sans-serif; }
+body[data-view="simulator"] .scenario-heading .micro-label { color: #a0a89b; }
+body[data-view="simulator"] .scenario-heading h2 { color: #f0f3ed; font-size: 17px; }
+body[data-view="simulator"] .scenario-count { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(184,255,31,.15); border-radius: 50%; color: #b8ff1f; background: #242820; font: 600 10px "DM Sans",system-ui,sans-serif; }
 body[data-view="simulator"] .scenario-list { display: grid; gap: 5px; }
-body[data-view="simulator"] .scenario-row { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 5px 8px; border: 1px solid transparent; border-radius: 14px; color: #30343a; background: transparent; cursor: pointer; text-align: left; transition: background .16s,border-color .16s,transform .16s,color .16s; }
-body[data-view="simulator"] .scenario-row:hover { transform: translateX(2px); border-color: rgba(22,26,31,.1); background: #e9ebe8; }
-body[data-view="simulator"] .scenario-row.active { border-color: #26292d; color: #f2f4f5; background: #191c20; }
-body[data-view="simulator"] .scenario-icon { display: inline-grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; color: #41464c; background: #dfe2de; font: 600 13px "DM Sans",system-ui,sans-serif; }
+body[data-view="simulator"] .scenario-row { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 5px 8px; border: 1px solid transparent; border-radius: 14px; color: #e3e8df; background: transparent; cursor: pointer; text-align: left; transition: background .16s,border-color .16s,transform .16s,color .16s; }
+body[data-view="simulator"] .scenario-row:hover { transform: translateX(2px); border-color: rgba(184,255,31,.2); background: #20241d; }
+body[data-view="simulator"] .scenario-row.active { border-color: rgba(184,255,31,.32); color: #f2f6ec; background: #22281d; }
+body[data-view="simulator"] .scenario-icon { display: inline-grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; color: #b8ff1f; background: #292e26; font: 600 13px "DM Sans",system-ui,sans-serif; }
 body[data-view="simulator"] .scenario-row.active .scenario-icon { color: #13160d; background: var(--lime); }
 body[data-view="simulator"] .scenario-copy { display: grid; gap: 2px; min-width: 0; }
 body[data-view="simulator"] .scenario-copy b { overflow: hidden; font: 600 10px/1.2 "DM Sans",system-ui,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-body[data-view="simulator"] .scenario-copy small { overflow: hidden; color: #787f86; font: 9px/1.2 "DM Sans",system-ui,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-body[data-view="simulator"] .scenario-row.active .scenario-copy small { color: #a9afb6; }
+body[data-view="simulator"] .scenario-copy small { overflow: hidden; color: #a0a89b; font: 9px/1.2 "DM Sans",system-ui,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+body[data-view="simulator"] .scenario-row.active .scenario-copy small { color: #c1cbb3; }
 body[data-view="simulator"] .scenario-row .status-chip { grid-column: 2; justify-self: start; min-height: 17px; margin-top: 1px; padding: 0 7px; font-size: 8px; }
-body[data-view="simulator"] .scenario-value { grid-column: 3; grid-row: 1/3; justify-self: end; color: #626870; font: 500 9px "DM Sans",system-ui,sans-serif; text-align: right; }
-body[data-view="simulator"] .scenario-row.active .scenario-value { color: #e3e7e8; }
+body[data-view="simulator"] .scenario-value { grid-column: 3; grid-row: 1/3; justify-self: end; color: #b4bdb0; font: 500 9px "DM Sans",system-ui,sans-serif; text-align: right; }
+body[data-view="simulator"] .scenario-row.active .scenario-value { color: #e8f0dc; }
 body[data-view="simulator"] .scenario-row.active .status-chip.stable { color: #15190d; background: var(--lime); }
 body[data-view="simulator"] .results-column { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto auto; gap: 7px; min-width: 0; padding: 13px 14px 11px; border: 1px solid rgba(255,255,255,.07); border-radius: 24px; color: #ecf0f2; background: #17191e; box-shadow: none; }
 body[data-view="simulator"] .detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -492,7 +492,23 @@ body[data-view="simulator"][data-theme="light"] .field .range-control { accent-c
 body[data-view="simulator"][data-theme="light"] .input-choice { color: #555c63; }
 body[data-view="simulator"][data-theme="light"] .preset-button { color: #596169; }
 body[data-view="simulator"][data-theme="light"] .results-column { border-color: #202329; }
-body[data-view="simulator"][data-theme="light"] .scenario-panel { border-color: #d7dad8; }
+body[data-view="simulator"][data-theme="light"] .scenario-panel { border-color: #e1e4e6; color: #20251e; background: #fff; }
+body[data-view="simulator"][data-theme="light"] .scenario-heading .micro-label { color: #68764b; }
+body[data-view="simulator"][data-theme="light"] .scenario-heading h2 { color: #1b1e22; }
+body[data-view="simulator"][data-theme="light"] .scenario-count { border-color: #dce8c2; color: #5e7d0b; background: #eff6df; }
+body[data-view="simulator"][data-theme="light"] .scenario-row { color: #283126; }
+body[data-view="simulator"][data-theme="light"] .scenario-row:hover { border-color: #d4e2bd; background: #f4f8ed; }
+body[data-view="simulator"][data-theme="light"] .scenario-row.active { border-color: #bad38b; color: #1c2613; background: #eef6dc; }
+body[data-view="simulator"][data-theme="light"] .scenario-icon { color: #64820d; background: #edf2e4; }
+body[data-view="simulator"][data-theme="light"] .scenario-row.active .scenario-icon { color: #18200d; background: #b8ff1f; }
+body[data-view="simulator"][data-theme="light"] .scenario-copy small { color: #65705f; }
+body[data-view="simulator"][data-theme="light"] .scenario-row.active .scenario-copy small { color: #526244; }
+body[data-view="simulator"][data-theme="light"] .scenario-value { color: #596451; }
+body[data-view="simulator"][data-theme="light"] .scenario-row.active .scenario-value { color: #3d4b2d; }
+body[data-view="simulator"][data-theme="light"] .scenario-row .status-chip.stable { border-color: #d8e8b6; color: #587614; background: #f1f7e7; }
+body[data-view="simulator"][data-theme="light"] .scenario-row.active .status-chip.stable { border-color: #78970f; color: #fff; background: #78970f; }
+body[data-view="simulator"][data-theme="light"] .scenario-row .status-chip.marginal { border-color: #eed9b1; color: #956014; background: #fbf4e9; }
+body[data-view="simulator"][data-theme="light"] .scenario-row .status-chip.unstable { border-color: #edc8cc; color: #ae3b46; background: #fff0f1; }
 
 @media (max-width: 1120px) {
   body[data-view="simulator"] .simulator-shell { width: calc(100% - 18px); padding: 11px 12px 10px; }
